@@ -29,3 +29,11 @@ So sánh trực tiếp với pretrained/v7 chỉ nên làm trên cùng tập 4.4
 - Các phép đo GFLOPs dùng cùng preset fvcore, 1 FMA = 1 FLOP; đầu vào tương ứng 384 hoặc 352. Giảm resolution làm thay đổi tải tính toán, không làm thay đổi Params.
 
 Mức giảm tài nguyên lớn đã đạt, nhưng mức chính xác mục tiêu vẫn chưa được chứng minh. Các lượt fine-tune nhẹ đã thử không đủ phục hồi. Tiếp tục huấn luyện dài hơn cần chốt phạm vi với người dùng.
+
+## Lượt phục hồi cuối — giữ nguyên ViT đã cắt
+
+Chọn cấu hình 352, 5 attention head và FFN 1.024 mỗi block. Giữ ViT đã cắt, cập nhật neck, proposal, decoder và head bằng nhãn thật của bộ 2.000 ảnh train. Cấu hình tối đa 6 epoch, AdamW, LR 5e-5, batch 2 và tích lũy 4. Dừng sớm ở epoch 5 (1.250 bước), best là epoch 3, step 750, validation mAP50–95 40,7893%. Trên 4.400 ảnh, best đạt **41,6698%**, thấp hơn bản trước phục hồi 41,8181% và thấp hơn baseline 18,9467% tương đối. Params và GFLOPs giữ 20.913.284 và 10,3679.
+
+Kiểm tra bổ sung 5 ảnh cho thấy đầu ra 12 block ViT của bản gate=0 và bản cắt vật lý có sai số L2 tương đối rất nhỏ. Sai khác lớn từng quan sát ở logits/bbox cuối chưa được cô lập trên toàn bộ tập. Không tuyên bố tương đương tensor.
+
+Chốt trong phạm vi fine-tune ngắn đã thử: mức nén 30% đạt về tài nguyên, chưa đạt về mAP. Cấu hình tốt nhất trên 4.400 ảnh ở mức nén này vẫn là bản hiệu chỉnh attention + FFN trước fine-tune (41,8181%). Các cấu hình không đạt không được xem là ứng viên triển khai.
