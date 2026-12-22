@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+*.pth
+*.ckpt
+*.onnx
+*.engine
+*.jpg
+*.jpeg
+*_predictions.json
+/repository_sources/
+/repository_update/

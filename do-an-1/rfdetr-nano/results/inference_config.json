@@ -1,0 +1,1 @@
+{"variant":"RF-DETR Nano V9","checkpoint":"nano_v9_finetuned.pth","rfdetr":"1.11.2","input_size":384,"class_names":["person","car","motorcycle","tv","cell phone"],"flip_refine":true,"precision":"bf16","batch_views":2,"same_class_match_iou":0.55,"keep_original_class_scores":true}
